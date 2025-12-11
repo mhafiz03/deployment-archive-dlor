@@ -38,20 +38,20 @@ Route::fallback(function () {
 
 Route::get('/loginCaas', function () {
     return view('loginCaas');
-})->name('loginCaas')->middleware('guest:admin','guest:datacaas');
+})->name('loginCaas')->middleware('guest:admin', 'guest:datacaas');
 
 Route::get('/dashboard', [CaasController::class, 'home'])->name('dashboard')->middleware('auth:datacaas');
 
-Route::get('/changepass', function(){
+Route::get('/changepass', function () {
     $title = 'Change Password';
-    return view('changepass',[ 'title' => $title]);
+    return view('changepass', ['title' => $title]);
 })->name('changepass')->middleware('auth:datacaas');
 
 Route::post('/submitnewpass', [CaasController::class, 'changepass'])->name('submitnewpass')->middleware('auth:datacaas');
 
-Route::post('/loginCaas', [CaasController::class, 'login'])->name('loginCaas');
+Route::post('/loginCaas', [CaasController::class, 'login'])->name('loginCaas.post');
 
-Route::get('/logoutCaas', [CaasController::class,'logout'])->name('logoutCaas');
+Route::get('/logoutCaas', [CaasController::class, 'logout'])->name('logoutCaas');
 
 
 
@@ -86,12 +86,12 @@ Route::get('/ceklulus', function () {
     ]);
 })->name('ceklulus', )->middleware('auth:datacaas');
 
-Route::post('/setStatus', function(Request $request){
+Route::post('/setStatus', function (Request $request) {
     Stages::where('statusActive', 1)->update([
-        'statusActive'=>0
+        'statusActive' => 0
     ]);
     Stages::where('id', $request->id)->update([
-        'statusActive'=>1
+        'statusActive' => 1
     ]);
     PassCheck::where('id', 1)->update([
         'id' => 1,
@@ -99,7 +99,7 @@ Route::post('/setStatus', function(Request $request){
         'isPlotRun' => $request->isPlotRun,
     ]);
     Statuses::where('isPass', 1)->update([
-        'stages_id'=>$request->id
+        'stages_id' => $request->id
     ]);
     return redirect('adminHome');
 })->name('setStatus')->middleware('auth:admin');
@@ -116,9 +116,9 @@ Route::get('/adminHome', function () {
     $stages = Stages::where('statusActive', '=', '1')->first();
     $stagesAll = Stages::all();
     $announcement = passcheck::find(1);
-    return view('dashboardAdmin', ['stagesAll'=>$stagesAll, 'datacaas' => $datacaas, 'stages' => $stages, 'admin'=>$admin, 'announcement'=>$announcement]);
+    return view('dashboardAdmin', ['stagesAll' => $stagesAll, 'datacaas' => $datacaas, 'stages' => $stages, 'admin' => $admin, 'announcement' => $announcement]);
 })->name('dashboardAdmin')->middleware('auth:admin');
-Route::post('/PassAdmin', [AdminController::class, 'changepass'])->name('changepass')->middleware('auth:admin');
+Route::post('/PassAdmin', [AdminController::class, 'changepass'])->name('changepass.admin')->middleware('auth:admin');
 Route::post('/loginAdminPost', [AdminController::class, 'login'])->name('loginAdminPost');
 Route::get('/logoutAdmin', [AdminController::class, 'logout'])->name('logoutAdmin');
 
@@ -180,7 +180,8 @@ Route::post('/deleteShift/{id}', function ($id) {
     if ($passcheck->isPlotRun == 0) {
         $shift = Shifts::where('id', $id)->delete();
         return redirect('ListShift');
-    } else return redirect('ListShift');
+    } else
+        return redirect('ListShift');
 })->name('deleteShift')->middleware('auth:admin');
 
 Route::post('/deleteShiftconfirm', function (Request $request) {
@@ -195,7 +196,8 @@ Route::post('/deleteShiftconfirm', function (Request $request) {
             'time_end' => $shift->time_end,
             'quota' => $shift->quota,
         ]);
-    else return redirect('ListShift');
+    else
+        return redirect('ListShift');
 })->name('deleteShiftconfrim')->middleware('auth:admin');
 
 Route::post('/deleteAllShift', function () {
@@ -205,18 +207,18 @@ Route::post('/deleteAllShift', function () {
 })->name('deleteAllShift')->middleware('auth:admin');
 
 
-Route::get('/caasAccount', function(){
-    $datacaas = Datacaas::leftjoin('statuses','datacaas.id','=','statuses.datacaas_id')
-				->leftjoin('stages','stages.id','=','statuses.stages_id')
-                ->orderBy('statuses.isPass', 'desc')
-				->orderBy('datacaas.nim', 'asc')->paginate(20);
-	$stagesname = Stages::where('statusActive',1)->first();
-	$countcaas = Datacaas::count();
-	$countcaaslolos = Datacaas::leftjoin('statuses','datacaas.id','=','statuses.datacaas_id')
-				->leftjoin('stages','stages.id','=','statuses.stages_id')
-				->where('statuses.isPass',1)->count();
-	$countcaasnotlolos = $countcaas-$countcaaslolos;
-	return view('datacaasAdmin',compact('datacaas','stagesname','countcaas','countcaaslolos','countcaasnotlolos')); // disesuaikan sama nama bladenya
+Route::get('/caasAccount', function () {
+    $datacaas = Datacaas::leftjoin('statuses', 'datacaas.id', '=', 'statuses.datacaas_id')
+        ->leftjoin('stages', 'stages.id', '=', 'statuses.stages_id')
+        ->orderBy('statuses.isPass', 'desc')
+        ->orderBy('datacaas.nim', 'asc')->paginate(20);
+    $stagesname = Stages::where('statusActive', 1)->first();
+    $countcaas = Datacaas::count();
+    $countcaaslolos = Datacaas::leftjoin('statuses', 'datacaas.id', '=', 'statuses.datacaas_id')
+        ->leftjoin('stages', 'stages.id', '=', 'statuses.stages_id')
+        ->where('statuses.isPass', 1)->count();
+    $countcaasnotlolos = $countcaas - $countcaaslolos;
+    return view('datacaasAdmin', compact('datacaas', 'stagesname', 'countcaas', 'countcaaslolos', 'countcaasnotlolos')); // disesuaikan sama nama bladenya
 
 })->name('caasAccount')->middleware('auth:admin');
 
@@ -257,10 +259,11 @@ Route::get('/listplot', function () {
     $passcheck = PassCheck::where('id', 1)->first();
     \Carbon\Carbon::setLocale('id');
     if ($datacaas->isPass == 1 && $datacaas->statusActive == 1 && $passcheck->isPlotRun == 1 && $plotactive->isPlotActive == NULL) {
-        return view('pilihJadwal', compact('title','shift', 'datacaas', 'plotactive', 'quotaremain', 'plots'));
-    } else if($datacaas->isPass == 1 && $datacaas->statusActive == 1 && $passcheck->isPlotRun == 1 && $plotactive->isPlotActive == 1){
+        return view('pilihJadwal', compact('title', 'shift', 'datacaas', 'plotactive', 'quotaremain', 'plots'));
+    } else if ($datacaas->isPass == 1 && $datacaas->statusActive == 1 && $passcheck->isPlotRun == 1 && $plotactive->isPlotActive == 1) {
         return redirect('/finalPlot');
-    }else return redirect('dashboard');
+    } else
+        return redirect('dashboard');
 })->name('listplot')->middleware('auth:datacaas');
 
 
@@ -268,19 +271,19 @@ Route::post('/fixtakePlot/{id}', function ($id) {
     $shift = Shifts::find($id);
     $caasid = Auth::id();
     $datacaas = DataCaas::where('datacaas.id', $caasid)
-    ->leftjoin('statuses', 'datacaas.id', '=', 'statuses.datacaas_id')
-    ->leftjoin('stages', 'stages.id', '=', 'statuses.stages_id')->first();
+        ->leftjoin('statuses', 'datacaas.id', '=', 'statuses.datacaas_id')
+        ->leftjoin('stages', 'stages.id', '=', 'statuses.stages_id')->first();
     $plots = DataCaas::where('datacaas.id', $caasid)
-    ->leftjoin('plots', 'datacaas.id', '=', 'plots.datacaas_id')
-    ->leftjoin('shifts', 'shifts.id', '=', 'plots.shifts_id')
-    ->first();
+        ->leftjoin('plots', 'datacaas.id', '=', 'plots.datacaas_id')
+        ->leftjoin('shifts', 'shifts.id', '=', 'plots.shifts_id')
+        ->first();
     $plotactive = DataCaas::where('datacaas.id', $caasid)
-    ->leftjoin('plots', 'datacaas.id', '=', 'plots.datacaas_id')
-    ->select('plots.isPlotActive')->first();
+        ->leftjoin('plots', 'datacaas.id', '=', 'plots.datacaas_id')
+        ->select('plots.isPlotActive')->first();
     $quotaremain = DataCaas::where('plots.shifts_id', $shift->id)
-    ->leftjoin('plots', 'datacaas.id', '=', 'plots.datacaas_id')
-    ->leftjoin('shifts', 'shifts.id', '=', 'plots.shifts_id')
-    ->get()->count();
+        ->leftjoin('plots', 'datacaas.id', '=', 'plots.datacaas_id')
+        ->leftjoin('shifts', 'shifts.id', '=', 'plots.shifts_id')
+        ->get()->count();
     $statusstages = Stages::where('statusActive', 1)->first();
     $limit = $shift->quota - 1;
     $passcheck = PassCheck::where('id', 1)->first();
@@ -301,7 +304,8 @@ Route::post('/fixtakePlot/{id}', function ($id) {
             'shifts_id' => $shift->id,
         ]);
         return redirect('finalPlot');
-    } else return redirect('listplot');
+    } else
+        return redirect('listplot');
 })->name('fixtakePlot')->middleware('auth:datacaas');
 
 Route::get('/finalPlot', function () {
@@ -321,8 +325,9 @@ Route::get('/finalPlot', function () {
     $passcheck = PassCheck::where('id', 1)->first();
     \Carbon\Carbon::setLocale('id');
     if ($datacaas->isPass == 1 && $statusstages->statusActive == $datacaas->statusActive && $passcheck->isPlotRun == 1) {
-        return view('FinalPlot', compact( 'datacaas', 'plotactive', 'plots', 'statusstages', 'title'));
-    } else return redirect('dashboard');
+        return view('FinalPlot', compact('datacaas', 'plotactive', 'plots', 'statusstages', 'title'));
+    } else
+        return redirect('dashboard');
 })->name('finalPlot')->middleware('auth:datacaas');
 
 Route::post('/resetPlot', function () {
@@ -333,16 +338,16 @@ Route::post('/resetPlot', function () {
 Route::post('takeplot/{id}', [PlotController::class, 'takePlot'])->name('takePlot')->middleware('auth:datacaas');
 
 //Add Caas
-Route::post('/AddCaas', [CaasController::class,'add'])->name('Addcaas')->middleware('auth:admin');
-Route::get('/EditCaasAccount/{datacaas_id}', [CaasController::class,'edit'])->name('EditCaasAccount')->middleware('auth:admin');
-Route::post('/UpdateCaasAccount/{datacaas_id}', [CaasController::class,'update'])->name('UpdateCaasAccount')->middleware('auth:admin');
-Route::get('/CariNIM', [CaasController::class,'cari'])->name('cari')->middleware('auth:admin');
-Route::get('/delcaasconfirm/{datacaas_id}', [CaasController::class,'delconfirm'])->name('delconfirm')->middleware('auth:admin');
-Route::post('/delcaas/{datacaas_id}', [CaasController::class,'del'])->name('delcaas')->middleware('auth:admin');
+Route::post('/AddCaas', [CaasController::class, 'add'])->name('Addcaas')->middleware('auth:admin');
+Route::get('/EditCaasAccount/{datacaas_id}', [CaasController::class, 'edit'])->name('EditCaasAccount')->middleware('auth:admin');
+Route::post('/UpdateCaasAccount/{datacaas_id}', [CaasController::class, 'update'])->name('UpdateCaasAccount')->middleware('auth:admin');
+Route::get('/CariNIM', [CaasController::class, 'cari'])->name('cari')->middleware('auth:admin');
+Route::get('/delcaasconfirm/{datacaas_id}', [CaasController::class, 'delconfirm'])->name('delconfirm')->middleware('auth:admin');
+Route::post('/delcaas/{datacaas_id}', [CaasController::class, 'del'])->name('delcaas')->middleware('auth:admin');
 
 //CONTACT ASISTEN
-Route::get('/assistantContact', function(){
+Route::get('/assistantContact', function () {
     $assistant = AssistantContact::orderBy('ascod', 'asc')->paginate(1);
     $title = "Asisstant Contact";
-    return view('theAsistant', ['title'=> $title, 'asisstant' => $assistant]);
+    return view('theAsistant', ['title' => $title, 'asisstant' => $assistant]);
 })->name('assistantContact')->middleware('auth:datacaas');

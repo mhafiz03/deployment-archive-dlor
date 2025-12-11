@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -14,6 +13,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('stages', function (Blueprint $table) {
+            $table->unsignedBigInteger('statusstages_id')->nullable()->after('id');
             $table->foreign('statusstages_id', 'fk_stages_to_statusstages')->references('id')
                 ->on('statusstages')
                 ->onDelete('cascade');
@@ -29,6 +29,7 @@ return new class extends Migration
     {
         Schema::table('stages', function (Blueprint $table) {
             $table->dropForeign('fk_stages_to_statusstages');
+            $table->dropColumn('statusstages_id');
         });
     }
 };

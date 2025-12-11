@@ -2,13 +2,13 @@
 set -e
 
 # Set permissions for Laravel directories
-chown -R www-data:www-data /var/www/*/storage /var/www/*/bootstrap/cache
-chmod -R 775 /var/www/*/storage /var/www/*/bootstrap/cache
+# chown -R www-data:www-data /var/www/*/storage /var/www/*/bootstrap/cache
+# chmod -R 775 /var/www/*/storage /var/www/*/bootstrap/cache
 
 # Check and install Composer dependencies if vendor directory is missing
 if [ ! -d "vendor" ] && [ -f "composer.json" ]; then
     echo "Vendor directory not found, running composer install..."
-    composer install --optimize-autoloader --no-dev --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip
+    composer install --optimize-autoloader --no-dev --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip || composer update --optimize-autoloader --no-dev --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip
 fi
 
 # Check and install NPM dependencies if node_modules is missing
