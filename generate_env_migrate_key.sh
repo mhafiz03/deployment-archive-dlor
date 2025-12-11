@@ -54,3 +54,7 @@ done
 
 echo "All services processed."
 
+echo "Seeding demo users..."
+docker compose exec -T daskom_mysql mysql -u daskom -ppassword < docker/mysql/seed_demo_users.sql
+echo "Seeding completed."
+

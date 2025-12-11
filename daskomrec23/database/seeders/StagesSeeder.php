@@ -15,40 +15,21 @@ class StagesSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('stages')->insert([
-            'id' => 1,
-            'stagesname' => 'Administrasi',
-            'statusActive' => 1,
-        ]);
-        DB::table('stages')->insert([
-            'id' => 2,
-            'stagesname' => 'Tes Tulis & Coding',
-            'statusActive' => 0,
-        ]);
-        DB::table('stages')->insert([
-            'id' => 3,
-            'stagesname' => 'Wawanacara',
-            'statusActive' => 0,
-        ]);
-        DB::table('stages')->insert([
-            'id' => 4,
-            'stagesname' => 'Wawanacara',
-            'statusActive' => 0,
-        ]);
-        DB::table('stages')->insert([
-            'id' => 5,
-            'stagesname' => 'Tugas Kecil',
-            'statusActive' => 0,
-        ]);
-        DB::table('stages')->insert([
-            'id' => 6,
-            'stagesname' => 'Teaching',
-            'statusActive' => 0,
-        ]);
-        DB::table('stages')->insert([
-            'id' => 7,
-            'stagesname' => 'Upgrading',
-            'statusActive' => 0,
-        ]);
+        $stages = [
+            ['id' => 1, 'stagesname' => 'Administrasi', 'statusActive' => 1],
+            ['id' => 2, 'stagesname' => 'Tes Tulis & Coding', 'statusActive' => 0],
+            ['id' => 3, 'stagesname' => 'Wawanacara', 'statusActive' => 0],
+            ['id' => 4, 'stagesname' => 'Wawanacara', 'statusActive' => 0],
+            ['id' => 5, 'stagesname' => 'Tugas Kecil', 'statusActive' => 0],
+            ['id' => 6, 'stagesname' => 'Teaching', 'statusActive' => 0],
+            ['id' => 7, 'stagesname' => 'Upgrading', 'statusActive' => 0],
+        ];
+
+        foreach ($stages as $stage) {
+            DB::table('stages')->updateOrInsert(
+                ['id' => $stage['id']],
+                $stage
+            );
+        }
     }
 }

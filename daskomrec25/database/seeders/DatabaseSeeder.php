@@ -15,13 +15,33 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\Caas::factory(20)->create();
 
-        \App\Models\User::factory()->create([
-            'nim' => '1234',
-            'password' => '1234',
-            'is_admin' => true,
-        ]);
+        if (!\App\Models\User::where('nim', '1234')->exists()) {
+            \App\Models\User::factory()->create([
+                'nim' => '1234',
+                'password' => '1234',
+                'is_admin' => true,
+            ]);
+        }
 
-        \App\Models\Role::factory()->createMany([
+        // Admin matching autofill
+        if (!\App\Models\User::where('nim', 'ADM')->exists()) {
+            \App\Models\User::factory()->create([
+                'nim' => 'ADM',
+                'password' => '12345678',
+                'is_admin' => true,
+            ]);
+        }
+
+        // CAAS matching autofill
+        if (!\App\Models\User::where('nim', '12345678')->exists()) {
+            \App\Models\User::factory()->create([
+                'nim' => '12345678',
+                'password' => '12345678',
+                'is_admin' => false,
+            ]);
+        }
+
+        $roles = [
             [
                 'name' => 'Fire Opal',
                 'description' => "The Phoenix is a symbol of hope, rebirth, and endurance, making it a beloved figure to adventurers. Its fiery presence is a beacon in the darkest parts of the cavern. Also, The Phoenix embodies the power of rebirth and fire, using its radiant flame to protect the heart of the cavern. Its regenerative abilities make it nearly indestructible, and it is deeply loved for its wisdom and strength.",
@@ -52,6 +72,13 @@ class DatabaseSeeder extends Seeder
                 'image' => '/assets/Gems Card/Gems (9).webp',
                 'quota' => 20,
             ],
-        ]);
+        ];
+
+        foreach ($roles as $role) {
+            \App\Models\Role::firstOrCreate(
+                ['name' => $role['name']],
+                $role
+            );
+        }
     }
 }

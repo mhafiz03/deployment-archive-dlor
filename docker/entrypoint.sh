@@ -8,7 +8,7 @@ set -e
 # Check and install Composer dependencies if vendor directory is missing
 if [ ! -d "vendor" ] && [ -f "composer.json" ]; then
     echo "Vendor directory not found, running composer install..."
-    composer install --optimize-autoloader --no-dev --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip || composer update --optimize-autoloader --no-dev --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip
+    composer install --optimize-autoloader --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip || composer update --optimize-autoloader --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip
 fi
 
 # Check and install NPM dependencies if node_modules is missing

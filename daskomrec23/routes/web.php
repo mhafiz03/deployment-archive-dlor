@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AdminController;
 use App\Http\Controllers\Auth\CaasController;
+use App\Http\Controllers\PlotController;
 use App\Http\Controllers\ShiftController;
 use App\Models\Admins;
 use App\Models\DataCaas;
@@ -117,7 +118,7 @@ Route::get('/adminHome', function () {
     $stagesAll = Stages::all();
     $announcement = passcheck::find(1);
     return view('dashboardAdmin', ['stagesAll' => $stagesAll, 'datacaas' => $datacaas, 'stages' => $stages, 'admin' => $admin, 'announcement' => $announcement]);
-})->name('dashboardAdmin')->middleware('auth:admin');
+})->name('adminHome')->middleware('auth:admin');
 Route::post('/PassAdmin', [AdminController::class, 'changepass'])->name('changepass.admin')->middleware('auth:admin');
 Route::post('/loginAdminPost', [AdminController::class, 'login'])->name('loginAdminPost');
 Route::get('/logoutAdmin', [AdminController::class, 'logout'])->name('logoutAdmin');

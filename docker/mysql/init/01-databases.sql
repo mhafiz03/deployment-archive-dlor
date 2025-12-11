@@ -10,3 +10,4 @@ GRANT ALL PRIVILEGES ON daskomrec23.* TO 'daskom'@'%';
 GRANT ALL PRIVILEGES ON daskomrec24.* TO 'daskom'@'%';
 GRANT ALL PRIVILEGES ON daskomrec25.* TO 'daskom'@'%';
 FLUSH PRIVILEGES;
+

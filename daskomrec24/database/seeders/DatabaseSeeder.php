@@ -13,6 +13,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // User::factory(10)->create();
+        $this->call([
+            AdminSeeder::class,
+            DatacaasSeeder::class,
+            StageSeeder::class,
+            AnnounceCheckSeeder::class,
+            MessageSeeder::class,
+            RolesSeeder::class,
+            GroupRoleSeeder::class,
+            StatusSeeder::class,
+        ]);
     }
 }

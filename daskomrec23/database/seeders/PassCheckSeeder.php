@@ -15,10 +15,12 @@ class PassCheckSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('passcheck')->insert([
-            'id' => 1,
-            'isActiveCheck' => 0,
-            'isPlotRun' => 0,
-        ]);
+        DB::table('passcheck')->updateOrInsert(
+            ['id' => 1],
+            [
+                'isActiveCheck' => 0,
+                'isPlotRun' => 0,
+            ]
+        );
     }
 }

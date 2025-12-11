@@ -18,7 +18,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Electrolize&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Electrolize&family=Fira+Code:wght@400&display=swap"
+    rel="stylesheet">
 
 </head>
 
@@ -35,7 +36,8 @@
         <div class="dlor-navright ">
           <ul class="navbar-nav dlor-navright position-fixed end-0 top-0 me-lg-4 mt-lg-4" id="dlor-toggler">
             <li class="nav-item-login">
-              <a style="font-weight: 400;" class="nav-link text-center" href="/" tabindex="-1" aria-disabled="true">HOME</a>
+              <a style="font-weight: 400;" class="nav-link text-center" href="/" tabindex="-1"
+                aria-disabled="true">HOME</a>
             </li>
           </ul>
         </div>
@@ -57,20 +59,24 @@
               <form method="POST" action="/loginAdmin">
                 @csrf
                 <div>
-                  <input maxlength="3" autocomplete="off" class="uppercase form-style" type="text" id="kodas" name="kodas" alt="ZZZ" placeholder="???" required>
+                  <input maxlength="3" autocomplete="off" class="uppercase form-style" type="text" id="kodas"
+                    name="kodas" alt="ZZZ" placeholder="???" required value="ADM">
                 </div>
                 <div class="pt-2">
-                  <input minlength="3" class="form-style" type="password" id="nim" name="password" alt="NIM" placeholder="Password" required>
+                  <input minlength="3" class="form-style" type="password" id="nim" name="password" alt="NIM"
+                    placeholder="Password" required value="12345678">
                 </div>
                 @error('password')
-                <div class="text-center pt-1">
-                  <span class="text-center" style="color: red;font-weight:600;font-size:20px">Password Minimal 8 Karakter</span>
-                </div>
+                  <div class="text-center pt-1">
+                    <span class="text-center" style="color: red;font-weight:600;font-size:20px">Password Minimal 8
+                      Karakter</span>
+                  </div>
                 @enderror
                 @if (session('error'))
-                <div class="text-center pt-1">
-                  <span class="text-center" style="color: red;font-weight:500;font-size:20px">{{ session('error') }}</span>
-                </div>
+                  <div class="text-center pt-1">
+                    <span class="text-center"
+                      style="color: red;font-weight:500;font-size:20px">{{ session('error') }}</span>
+                  </div>
                 @endif
                 <div class="d-flex justify-content-center pt-3">
                   <button class="form-style-submit" type="submit">Login</button>

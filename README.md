@@ -28,6 +28,7 @@ Base URL: http://localhost:8024
 Base URL: http://localhost:8025
 - **Caas Login**: `/login`
 - **Admin Login**: `/admin/login`
+- **Easter egg**: `/admin`
 
 # Developers
 - [Adhi Muhammad Fahmi](https://github.com/adhiiimf) [AMF]
@@ -48,20 +49,3 @@ Base URL: http://localhost:8025
 - [Umar Zaki Gunawan](https://github.com/marzkigun27) [UZY]
 - [Muhammad Zaenal Abidin Abdurrahman](https://github.com/Zendin110206) [ZEN]
 - [Muhammad Hafiz](https://github.com/mhafiz03) [MHZ]
-
-## Demo Credentials
-
-| Project | User Type | Login Page | Username | Password |
-| :--- | :--- | :--- | :--- | :--- |
-| **daskomrec21** | User | `auth/login.blade.php` | `user21@demo.local` | `12345678` |
-| | caas | `login.blade.php` | `1234567890` | `12345678` |
-| | Logistik | `logistikLogin.blade.php` | `LOG` | `12345678` |
-| **daskomrec22** | caas | `login.blade.php` | `12345678` | `12345678` |
-| | Admin | `loginAdmin.blade.php` | `ADM` | `12345678` |
-| | Logistik | `logistikLogin.blade.php` | `LOG` | `12345678` |
-| **daskomrec23** | caas | `loginCaas.blade.php` | `12345678` | `12345678` |
-| | Admin | `loginAdmin.blade.php` | `ADM` | `12345678` |
-| **daskomrec24** | Admin | `admin/auth/login.blade.php` | `ADM` | `12345678` |
-| | caas | `caas/auth/login.blade.php` | `12345678` | `12345678` |
-| **daskomrec25** | Admin | `admin/login.blade.php` | `ADM` | `12345678` |
-| | caas | `components/login-form-caas` | `12345678` | `12345678` |

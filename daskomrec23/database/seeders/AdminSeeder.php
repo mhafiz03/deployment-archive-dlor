@@ -16,50 +16,27 @@ class AdminSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('admins')->insert([
-            'name' => 'Adam Wisnu Pradana',
-            'ascod' => 'AWP',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'Vincentius Antu',
-            'ascod' => 'CEN',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'M. Alfitra Zulfikar',
-            'ascod' => 'MAI',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'Riska Nur Aina',
-            'ascod' => 'RIS',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'Nabila',
-            'ascod' => 'NAB',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'Zahira',
-            'ascod' => 'JHS',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => '#',
-            'ascod' => 'QIA',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'Zaidan Fitra B',
-            'ascod' => 'ZAQ',
-            'password' => Hash::make('123456789'),
-        ]);
-        DB::table('admins')->insert([
-            'name' => 'Marshaniswah',
-            'ascod' => 'MNS',
-            'password' => Hash::make('123456789'),
-        ]);
+        $admins = [
+            ['name' => 'Adam Wisnu Pradana', 'ascod' => 'AWP'],
+            ['name' => 'Vincentius Antu', 'ascod' => 'CEN'],
+            ['name' => 'M. Alfitra Zulfikar', 'ascod' => 'MAI'],
+            ['name' => 'Riska Nur Aina', 'ascod' => 'RIS'],
+            ['name' => 'Nabila', 'ascod' => 'NAB'],
+            ['name' => 'Zahira', 'ascod' => 'JHS'],
+            ['name' => '#', 'ascod' => 'QIA'],
+            ['name' => 'Zaidan Fitra B', 'ascod' => 'ZAQ'],
+            ['name' => 'Marshaniswah', 'ascod' => 'MNS'],
+            ['name' => 'Admin Demo', 'ascod' => 'ADM'],
+        ];
+
+        foreach ($admins as $admin) {
+            DB::table('admins')->updateOrInsert(
+                ['ascod' => $admin['ascod']],
+                [
+                    'name' => $admin['name'],
+                    'password' => Hash::make('12345678'),
+                ]
+            );
+        }
     }
 }
