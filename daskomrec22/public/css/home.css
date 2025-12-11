@@ -1,0 +1,112 @@
+
+.Welcome-text-title {
+    margin-bottom: -10px;
+    font-size: 50px;
+    color: #f9d098;
+}
+.Welcome-text {
+    font-size: 30px;
+    color: #f9d098;
+
+}
+
+.Welcome-text-semibold {
+    font-size: 30px;
+    font-weight: 650;
+}
+
+.menu-box-home-admin {
+    padding: 25px;
+}
+.home-button {
+    background-color: #feb224;
+    padding-inline: 3vw;
+    padding-block: 1.7vw;
+    width: 30vw;
+    border-radius: 10px;
+    display: inline;
+    border-style: none;
+    transition: 0.5s;
+    font-size: 27px;
+}
+
+.home-button:hover {
+    background-color: #fceed4;
+    font-weight: 600;
+}
+.return-button {
+    background-color: #ff4e4e;
+    color: whitesmoke;
+}
+.return-button:hover {
+    background-color: #a13030;
+}
+
+.home-button-admin {
+    background-color: #feb224;
+    padding: 5px;
+    width: 200px;
+    border-radius: 35px;
+    display: inline;
+    border-style: none;
+    transition: 0.5s;
+    font-size: 20px;
+}
+
+.tagline-home {
+    font-style: italic;
+    font-size: 20px;
+    color: #f9d098;
+    font-weight: 600;
+}
+@media only screen and (max-width: 992px) {
+    .mobile-hide {
+        display: none;
+    }
+    .home-button {
+        width: 60vw;
+    }
+}
+
+@media only screen and (max-width:576px){
+    .mobile-hide{
+        display: none;
+    }
+    .Welcome-text{
+        font-size: 20px;
+    }
+    .Welcome-text-semibold {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .menu-box-home-admin{
+        padding:10px;
+    }
+    .tagline-home{
+        font-style: italic;
+        font-size: 15px;
+        color: #197c8c;
+        font-weight: 600;
+    }
+    .home-button {
+        width: 70vw;
+    }
+    .home-button:hover {
+        background-color: #fceed4;
+        padding: 0px;
+        width: 170px;
+        border-radius: 25px;
+        display: inline;
+        border-style: none;
+        transition: 0.5s;
+        font-size: 15px;
+        font-weight: 600;
+    }
+}
+
+.dlor-logo-announce {
+    width: 150px;
+    height: 150px;
+    transition: 0.5s;
+}
